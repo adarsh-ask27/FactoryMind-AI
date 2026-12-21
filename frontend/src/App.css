@@ -1201,3 +1201,435 @@ footer {
   color: #1e40af;
   font-size: 13px;
 }
+
+/* =====================================
+   FACTORYMIND AI - INVENTORY ANALYTICS
+===================================== */
+
+.inventory-analytics {
+  margin-top: 30px;
+}
+
+.inventory-analytics > h2 {
+  color: #243c68;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Risk Summary Cards */
+
+.risk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.risk-summary-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e5eaf3;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.05);
+}
+
+.risk-summary-card span {
+  font-size: 13px;
+  font-weight: 650;
+  color: #718096;
+}
+
+.risk-summary-card h3 {
+  font-size: 32px;
+  margin: 12px 0 5px;
+  color: #243c68;
+}
+
+.risk-summary-card p {
+  font-size: 12px;
+  color: #8491a5;
+  margin: 0;
+}
+
+.risk-summary-card.total {
+  border-top: 4px solid #4778ed;
+}
+
+.risk-summary-card.high {
+  border-top: 4px solid #e74c3c;
+}
+
+.risk-summary-card.medium {
+  border-top: 4px solid #f39c12;
+}
+
+.risk-summary-card.low {
+  border-top: 4px solid #20a779;
+}
+
+/* Analytics Charts */
+
+.inventory-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.inventory-chart-card {
+  min-width: 0;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+.inventory-chart-card h3 {
+  color: #243c68;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.inventory-chart-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+  .risk-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .risk-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-chart-card {
+    padding: 14px;
+  }
+}
+
+
+/* =====================================
+   FACTORYMIND AI - QUOTATION ANALYTICS
+===================================== */
+
+.quotation-analytics {
+  margin-top: 35px;
+}
+
+.quotation-analytics > h2 {
+  color: #243c68;
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+.quotation-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.quotation-analytics-card {
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.05);
+}
+
+.quotation-analytics-card span {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.quotation-analytics-card h3 {
+  color: #243c68;
+  font-size: 24px;
+  margin: 13px 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.quotation-analytics-card p {
+  color: #8491a5;
+  font-size: 12px;
+  margin: 0;
+}
+
+.quotation-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.quotation-chart-card {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+.quotation-chart-card h3 {
+  color: #243c68;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.quotation-chart-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 1000px) {
+  .quotation-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quotation-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .quotation-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quotation-analytics-card,
+  .quotation-chart-card {
+    padding: 15px;
+  }
+}
+
+
+/* =====================================
+   FACTORYMIND AI - PRODUCTION ANALYTICS
+===================================== */
+
+.production-analytics {
+  margin-top: 30px;
+}
+
+.production-analytics > h3 {
+  color: #243c68;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.production-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.production-analytics-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.05);
+}
+
+.production-analytics-card span {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.production-analytics-card h3 {
+  color: #243c68;
+  font-size: 29px;
+  margin: 12px 0 6px;
+}
+
+.production-analytics-card p {
+  color: #8491a5;
+  font-size: 12px;
+  margin: 0;
+}
+
+.production-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.production-chart-card {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+.production-chart-card h3 {
+  color: #243c68;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.production-chart-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.production-timeline-card {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+  .production-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .production-charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-timeline-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .production-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-analytics-card,
+  .production-chart-card {
+    padding: 15px;
+  }
+}
+
+
+/* =====================================
+   FACTORYMIND AI - DECISION ANALYTICS
+===================================== */
+
+.decision-analytics {
+  margin-top: 30px;
+}
+
+.decision-analytics > h3 {
+  color: #243c68;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.decision-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.decision-analytics-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.05);
+}
+
+.decision-analytics-card span {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.decision-analytics-card h3 {
+  color: #243c68;
+  font-size: 29px;
+  margin: 12px 0 6px;
+}
+
+.decision-analytics-card p {
+  color: #8491a5;
+  font-size: 12px;
+  margin: 0;
+}
+
+.decision-analytics-card.total {
+  border-top: 4px solid #4778ed;
+}
+
+.decision-analytics-card.high {
+  border-top: 4px solid #e74c3c;
+}
+
+.decision-analytics-card.medium {
+  border-top: 4px solid #f39c12;
+}
+
+.decision-analytics-card.low {
+  border-top: 4px solid #20a779;
+}
+
+.decision-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.decision-chart-card {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+.decision-chart-card h3 {
+  color: #243c68;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.decision-chart-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 1000px) {
+  .decision-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .decision-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-analytics-card,
+  .decision-chart-card {
+    padding: 15px;
+  }
+}

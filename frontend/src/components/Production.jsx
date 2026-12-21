@@ -1,5 +1,20 @@
 
 import { useState } from "react";
+
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  PieChart,
+  Pie,
+  Cell
+} from "recharts";
+
 import api from "../api";
 
 function Production({ onResultsChange }) {
@@ -17,6 +32,55 @@ function Production({ onResultsChange }) {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Machine-wise Production Workload
+const machineWorkloadData = result
+  ? machines.map((machine) => {
+      const assignedJobs = result.scheduled_jobs.filter(
+        (job) => job.machine === machine.name
+      );
+
+      const totalHours = assignedJobs.reduce(
+        (total, job) =>
+          total + (job.completion_time_hours - job.start_time_hours),
+        0
+      );
+
+      return {
+        machine: machine.name,
+        workload: Number(totalHours.toFixed(2))
+      };
+    })
+  : [];
+
+// Job Priority Distribution
+const priorityData = [
+  {
+    name: "High Priority (4–5)",
+    value: jobs.filter((job) => job.priority >= 4).length,
+    color: "#e74c3c"
+  },
+  {
+    name: "Medium Priority (3)",
+    value: jobs.filter((job) => job.priority === 3).length,
+    color: "#f39c12"
+  },
+  {
+    name: "Low Priority (1–2)",
+    value: jobs.filter((job) => job.priority <= 2).length,
+    color: "#20a779"
+  }
+].filter((item) => item.value > 0);
+
+// Production Schedule Timeline
+const scheduleData = result
+  ? result.scheduled_jobs.map((job) => ({
+      job: job.job_name,
+      startTime: job.start_time_hours,
+      duration: Number(
+        (job.completion_time_hours - job.start_time_hours).toFixed(2)
+      )
+    }))
+  : [];
 
   const updateJob = (index, field, value) => {
     const updated = [...jobs];
@@ -147,6 +211,139 @@ function Production({ onResultsChange }) {
               <strong>{result.deadlines_met}</strong>
             </div>
           </div>
+
+          <div className="production-analytics">
+
+            <h3>Production Performance Analytics</h3>
+
+            <div className="production-analytics-grid">
+
+              <div className="production-analytics-card">
+                <span>Total Production Jobs</span>
+                <h3>{result.total_jobs}</h3>
+                <p>Jobs included in optimization</p>
+              </div>
+
+              <div className="production-analytics-card">
+                <span>Deadlines Met</span>
+                <h3>{result.deadlines_met}</h3>
+                <p>Successfully completed on time</p>
+              </div>
+
+              <div className="production-analytics-card">
+                <span>Delayed Jobs</span>
+                <h3>{result.total_jobs - result.deadlines_met}</h3>
+                <p>Jobs requiring attention</p>
+              </div>
+
+              <div className="production-analytics-card">
+                <span>Available Machines</span>
+                <h3>{machines.length}</h3>
+                <p>Machines in the production plan</p>
+              </div>
+
+            </div>
+
+            <div className="production-charts-grid">
+
+              <div className="production-chart-card">
+                <h3>Machine-wise Production Workload</h3>
+                <p>Total scheduled working hours assigned to each machine.</p>
+
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={machineWorkloadData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="machine" />
+                    <YAxis />
+                    <Tooltip />
+                    <Legend />
+
+                    <Bar
+                      dataKey="workload"
+                      name="Working Hours"
+                      fill="#4778ed"
+                      radius={[6, 6, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="production-chart-card">
+                <h3>Job Priority Distribution</h3>
+                <p>Distribution of jobs according to their assigned priority.</p>
+
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie
+                      data={priorityData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={100}
+                      innerRadius={55}
+                      paddingAngle={4}
+                      label
+                    >
+                      {priorityData.map((item, index) => (
+                        <Cell
+                          key={`priority-${index}`}
+                          fill={item.color}
+                        />
+                      ))}
+                    </Pie>
+
+                    <Tooltip />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="production-chart-card production-timeline-card">
+                <h3>Production Schedule Timeline</h3>
+                <p>Scheduled starting time and processing duration for each job.</p>
+
+                <ResponsiveContainer width="100%" height={320}>
+                  <BarChart
+                    data={scheduleData}
+                    layout="vertical"
+                    margin={{ top: 10, right: 25, left: 20, bottom: 10 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+
+                    <XAxis type="number" />
+
+                    <YAxis
+                      type="category"
+                      dataKey="job"
+                      width={110}
+                    />
+
+                    <Tooltip />
+
+                    <Legend />
+
+                    <Bar
+                      dataKey="startTime"
+                      stackId="schedule"
+                      fill="transparent"
+                      name="Start Offset"
+                    />
+
+                    <Bar
+                      dataKey="duration"
+                      stackId="schedule"
+                      fill="#20a779"
+                      name="Processing Duration"
+                      radius={[0, 6, 6, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+            </div>
+          </div>
+
 
           <h3>Production Schedule</h3>
 

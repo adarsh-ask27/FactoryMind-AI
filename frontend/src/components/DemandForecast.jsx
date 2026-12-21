@@ -1,5 +1,16 @@
 
 import { useState } from "react";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend
+} from "recharts";
+
 import api from "../api";
 import "./DemandForecast.css";
 
@@ -9,6 +20,23 @@ function DemandForecast() {
   const [evaluation, setEvaluation] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const chartData = forecast
+    ? [
+        ...forecast.historical_data.map((item, index, array) => ({
+          date: item.date,
+          actual: item.actual_consumption,
+          forecastLine:
+            index === array.length - 1
+              ? item.actual_consumption
+              : null
+        })),
+        {
+          date: forecast.next_forecast_date,
+          actual: null,
+          forecastLine: forecast.predicted_daily_consumption
+        }
+      ]
+    : [];
 
   const fetchForecast = async () => {
     setLoading(true);
@@ -93,6 +121,82 @@ function DemandForecast() {
 
           <p>
             <strong>Model:</strong> {forecast.model}
+          </p>
+        </div>
+      )}
+
+      {forecast && (
+        <div className="forecast-chart-card">
+          <h3>Historical vs Predicted Demand</h3>
+
+          <p>
+            Daily material consumption compared with the
+            Random Forest forecast.
+          </p>
+
+          <div className="forecast-chart-container">
+            <ResponsiveContainer width="100%" height={350}>
+              <LineChart
+                data={chartData}
+                margin={{
+                  top: 15,
+                  right: 25,
+                  left: 5,
+                  bottom: 15
+                }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 11 }}
+                  angle={-25}
+                  textAnchor="end"
+                  height={65}
+                />
+
+                <YAxis
+                  label={{
+                    value: "Consumption",
+                    angle: -90,
+                    position: "insideLeft"
+                  }}
+                />
+
+                <Tooltip />
+
+                <Legend />
+
+                <Line
+                  type="monotone"
+                  dataKey="actual"
+                  name="Historical Consumption"
+                  stroke="#315de8"
+                  strokeWidth={3}
+                  dot={{ r: 4 }}
+                  connectNulls={false}
+                />
+
+                <Line
+                  type="monotone"
+                  dataKey="forecastLine"
+                  name="Predicted Consumption"
+                  stroke="#e58a26"
+                  strokeWidth={3}
+                  strokeDasharray="6 5"
+                  dot={{ r: 5 }}
+                  activeDot={{ r: 8 }}
+                  connectNulls={true}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          <p className="forecast-chart-note">
+            Forecast for {forecast.next_forecast_date}:{" "}
+            <strong>
+              {forecast.predicted_daily_consumption} units/day
+            </strong>
           </p>
         </div>
       )}

@@ -1,5 +1,20 @@
 
 import { useState } from "react";
+
+import {
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid
+} from "recharts";
+
 import api from "../api";
 
 function Quotation({ onResultsChange }) {
@@ -14,6 +29,49 @@ function Quotation({ onResultsChange }) {
   const [quotation, setQuotation] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Quotation Cost Breakdown
+  const costData = quotation
+    ? [
+        {
+          name: "Material",
+          value: quotation.material_cost,
+          color: "#4778ed"
+        },
+        {
+          name: "Labour",
+          value: quotation.labour_cost,
+          color: "#20a779"
+        },
+        {
+          name: "Machine",
+          value: quotation.machine_cost,
+          color: "#f39c12"
+        },
+        {
+          name: "Overhead",
+          value: quotation.overhead_cost,
+          color: "#9b59b6"
+        }
+      ].filter((item) => item.value > 0)
+    : [];
+
+  // Quotation Price Comparison
+  const priceComparisonData = quotation
+    ? [
+        {
+          name: "Manufacturing Cost",
+          amount: quotation.total_cost
+        },
+        {
+          name: "Expected Profit",
+          amount: quotation.expected_profit
+        },
+        {
+          name: "Selling Price",
+          amount: quotation.recommended_price
+        }
+      ]
+    : [];
 
   const updateField = (field, value) => {
     setForm({
@@ -203,7 +261,111 @@ function Quotation({ onResultsChange }) {
             </div>
           </div>
         )}
-      </div>
+            </div>
+
+      {quotation && (
+        <div className="quotation-analytics">
+          <h2>Quotation Analytics Dashboard</h2>
+
+          <div className="quotation-analytics-grid">
+
+            <div className="quotation-analytics-card">
+              <span>Total Manufacturing Cost</span>
+              <h3>{formatCurrency(quotation.total_cost)}</h3>
+              <p>Complete production expenses</p>
+            </div>
+
+            <div className="quotation-analytics-card">
+              <span>Expected Profit</span>
+              <h3>{formatCurrency(quotation.expected_profit)}</h3>
+              <p>Estimated earnings</p>
+            </div>
+
+            <div className="quotation-analytics-card">
+              <span>Recommended Selling Price</span>
+              <h3>{formatCurrency(quotation.recommended_price)}</h3>
+              <p>Suggested customer price</p>
+            </div>
+
+            <div className="quotation-analytics-card">
+              <span>Profit Margin</span>
+              <h3>{quotation.profit_margin}%</h3>
+              <p>Desired profit margin</p>
+            </div>
+
+          </div>
+
+          <div className="quotation-charts-grid">
+
+            <div className="quotation-chart-card">
+              <h3>Manufacturing Cost Breakdown</h3>
+              <p>Contribution of each expense category.</p>
+
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie
+                    data={costData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    innerRadius={55}
+                    paddingAngle={3}
+                    label
+                  >
+                    {costData.map((item, index) => (
+                      <Cell
+                        key={`cost-${index}`}
+                        fill={item.color}
+                      />
+                    ))}
+                  </Pie>
+
+                  <Tooltip
+                    formatter={(value) => formatCurrency(value)}
+                  />
+
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="quotation-chart-card">
+              <h3>Cost and Selling Price Comparison</h3>
+              <p>Comparison of production cost, profit and selling price.</p>
+
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart
+                  data={priceComparisonData}
+                  margin={{ top: 15, right: 20, left: 10, bottom: 15 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" />
+
+                  <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+
+                  <YAxis />
+
+                  <Tooltip
+                    formatter={(value) => formatCurrency(value)}
+                  />
+
+                  <Legend />
+
+                  <Bar
+                    dataKey="amount"
+                    name="Amount (₹)"
+                    fill="#4778ed"
+                    radius={[6, 6, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

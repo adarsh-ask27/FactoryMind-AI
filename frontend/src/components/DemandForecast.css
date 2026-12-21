@@ -166,3 +166,58 @@
   }
 }
 
+/* =====================================
+   HISTORICAL VS PREDICTED DEMAND CHART
+===================================== */
+
+.forecast-chart-card {
+  margin-top: 25px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+}
+
+.forecast-chart-card h3 {
+  color: #243c68;
+  font-size: 20px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.forecast-chart-card > p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.forecast-chart-container {
+  width: 100%;
+  height: 350px;
+  margin-top: 20px;
+}
+
+.forecast-chart-note {
+  margin-top: 15px;
+  padding: 13px 16px;
+  background: #f0f5ff;
+  border-left: 4px solid #315de8;
+  border-radius: 8px;
+  color: #344563;
+}
+
+.forecast-chart-note strong {
+  color: #315de8;
+  font-weight: 750;
+}
+
+@media (max-width: 768px) {
+  .forecast-chart-card {
+    padding: 15px;
+  }
+
+  .forecast-chart-container {
+    height: 300px;
+  }
+}

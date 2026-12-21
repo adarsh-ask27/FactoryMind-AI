@@ -47,6 +47,17 @@ def train_demand_model(material_name):
 
     material_data = material_data.sort_values("date")
     raw_historical_records = len(material_data)
+    historical_data = [
+        {
+            "date": row["date"].strftime("%Y-%m-%d"),
+            "actual_consumption": float(row["daily_consumption"])
+        }
+        for _, row in material_data.iterrows()
+    ]
+
+    next_forecast_date = (
+        material_data["date"].max() + pd.Timedelta(days=1)
+    ).strftime("%Y-%m-%d")
 
     material_data["previous_day"] = (
         material_data["daily_consumption"].shift(1)
@@ -94,6 +105,8 @@ def train_demand_model(material_name):
 
     return {
         "material": material_name,
+        "historical_data": historical_data,
+        "next_forecast_date": next_forecast_date,
         "predicted_daily_consumption": round(
             float(predicted_consumption), 2
         ),
