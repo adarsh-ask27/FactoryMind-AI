@@ -1,0 +1,168 @@
+
+/* =====================================
+   FACTORYMIND AI - DEMAND FORECASTING
+===================================== */
+
+.demand-forecast-page {
+  width: 100%;
+  padding: 28px;
+  border-radius: 18px;
+  background: #f4f7fc;
+  color: #17233c;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* Main heading */
+
+.demand-forecast-page > h2 {
+  font-size: 27px;
+  font-weight: 750;
+  color: #172b4d;
+  margin-bottom: 10px;
+  letter-spacing: -0.7px;
+}
+
+.demand-forecast-page > p {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* Material selection */
+
+.demand-forecast-page > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #344563;
+  margin-bottom: 9px;
+}
+
+.demand-forecast-page > select {
+  width: 100%;
+  max-width: 360px;
+  padding: 13px 15px;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  background: white;
+  color: #24344d;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 18px;
+  transition: 0.2s ease;
+}
+
+.demand-forecast-page > select:focus {
+  border-color: #4778ed;
+  box-shadow: 0 0 0 3px rgba(71, 120, 237, 0.12);
+}
+
+/* Generate forecast button */
+
+.demand-forecast-page > button {
+  display: block;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #315de8, #6975ed);
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(49, 93, 232, 0.2);
+  transition: all 0.25s ease;
+}
+
+.demand-forecast-page > button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(49, 93, 232, 0.3);
+}
+
+.demand-forecast-page > button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Result panels */
+
+.demand-forecast-page > div {
+  margin-top: 25px;
+  padding: 23px;
+  background: white;
+  border: 1px solid #e5eaf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(30, 50, 90, 0.045);
+}
+
+.demand-forecast-page > div h3 {
+  color: #243c68;
+  font-size: 19px;
+  margin: 0 0 20px;
+  font-weight: 750;
+}
+
+.demand-forecast-page > div h4 {
+  color: #526580;
+  font-size: 14px;
+  margin: 20px 0 12px;
+  font-weight: 700;
+}
+
+.demand-forecast-page > div p {
+  color: #62718a;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 9px 0;
+}
+
+.demand-forecast-page > div p strong {
+  color: #263b5c;
+}
+
+/* Error message */
+
+.demand-forecast-page > p[style*="red"] {
+  padding: 12px 15px;
+  background: #fff0f0;
+  color: #c03945 !important;
+  border-radius: 9px;
+  border-left: 4px solid #e05260;
+}
+
+/* Model performance sections */
+
+.demand-forecast-page > div:nth-of-type(2) {
+  border-top: 3px solid #5275e8;
+}
+
+.demand-forecast-page > div:nth-of-type(2) h4:first-of-type {
+  color: #315de8;
+}
+
+.demand-forecast-page > div:nth-of-type(2) h4:last-of-type {
+  color: #16866b;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .demand-forecast-page {
+    padding: 18px;
+  }
+
+  .demand-forecast-page > h2 {
+    font-size: 22px;
+  }
+
+  .demand-forecast-page > div {
+    padding: 17px;
+  }
+
+  .demand-forecast-page > select {
+    max-width: 100%;
+  }
+}
+

@@ -1,4 +1,8 @@
 from inventory import analyze_inventory
+from demand_forecasting import (
+    train_demand_model,
+    evaluate_demand_model
+)
 from production import optimize_production
 from quotation import generate_quotation
 from decision_engine import generate_factory_decisions
@@ -244,6 +248,28 @@ def inventory_analysis(request: InventoryRequest):
     save_analysis("inventory", response)
 
     return response
+
+
+@app.get("/api/inventory/forecast/{material_name}")
+def inventory_demand_forecast(material_name: str):
+
+    result = train_demand_model(material_name)
+
+    return {
+        "status": "success",
+        "forecast": result
+    }
+
+
+@app.get("/api/inventory/evaluate/{material_name}")
+def inventory_model_evaluation(material_name: str):
+
+    result = evaluate_demand_model(material_name)
+
+    return {
+        "status": "success",
+        "evaluation": result
+    }
 
 
 

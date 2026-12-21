@@ -4,6 +4,7 @@ import Inventory from "./components/Inventory";
 import Quotation from "./components/Quotation";
 import Production from "./components/Production";
 import DecisionEngine from "./components/DecisionEngine";
+import DemandForecast from "./components/DemandForecast";
 
 import { useEffect, useState } from "react";
 
@@ -108,13 +109,14 @@ useEffect(() => {
 }, []);
 
   const modules = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "Procurement", icon: ShoppingCart },
-    { name: "Inventory", icon: Boxes },
-    { name: "Cost & Quotation", icon: Calculator },
-    { name: "Production", icon: Factory },
-    { name: "AI Decision Engine", icon: BrainCircuit }
-  ];
+  { name: "Dashboard", icon: LayoutDashboard },
+  { name: "Procurement", icon: ShoppingCart },
+  { name: "Inventory", icon: Boxes },
+  { name: "Demand Forecasting", icon: TrendingUp },
+  { name: "Cost & Quotation", icon: Calculator },
+  { name: "Production", icon: Factory },
+  { name: "AI Decision Engine", icon: BrainCircuit }
+];
 
   const stats = dashboard
     ? [
@@ -249,12 +251,14 @@ const liveModuleStats = [
   <Production onResultsChange={setProductionResults} />
 ) : activePage === "AI Decision Engine" ? (
   <DecisionEngine
-  inventoryResults={inventoryResults}
-  supplierResults={supplierResults}
-  productionResults={productionResults}
-  quotationResult={quotationResult}
-  onResultsChange={setDecisionResults}
-/>
+    inventoryResults={inventoryResults}
+    supplierResults={supplierResults}
+    productionResults={productionResults}
+    quotationResult={quotationResult}
+    onResultsChange={setDecisionResults}
+  />
+) : activePage === "Demand Forecasting" ? (
+  <DemandForecast />
 ) : (
   <>
         <header className="topbar">
