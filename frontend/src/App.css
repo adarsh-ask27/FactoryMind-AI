@@ -1633,3 +1633,278 @@ footer {
     padding: 15px;
   }
 }
+
+
+/* =========================================
+   FACTORYMIND AI - PHASE 6 UI ENHANCEMENTS
+========================================= */
+
+/* Smooth application experience */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sidebar improvements */
+.sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-item {
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.nav-item:hover {
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  box-shadow: 0 4px 12px rgba(165, 44, 59, 0.2);
+}
+
+/* Main content */
+.main-content {
+  width: calc(100% - 255px);
+  min-width: 0;
+}
+
+/* Card improvements */
+.stat-card,
+.panel,
+.inventory-card,
+.quotation-form,
+.quotation-result,
+.decision-card,
+.risk-summary-card,
+.quotation-analytics-card,
+.production-analytics-card,
+.decision-analytics-card {
+  transition: box-shadow 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.stat-card:hover,
+.inventory-card:hover,
+.risk-summary-card:hover,
+.quotation-analytics-card:hover,
+.production-analytics-card:hover,
+.decision-analytics-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(30, 50, 90, 0.08);
+  border-color: #dce2ec;
+}
+
+/* Consistent buttons */
+button {
+  font-family: inherit;
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(189, 52, 72, 0.35);
+  outline-offset: 2px;
+}
+
+/* Better form fields */
+input,
+select,
+textarea {
+  font-family: inherit;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #bd3448;
+  box-shadow: 0 0 0 3px rgba(189, 52, 72, 0.08);
+}
+
+/* Better tables */
+table tbody tr {
+  transition: background 0.15s ease;
+}
+
+table tbody tr:hover {
+  background: #fafbfe;
+}
+
+/* Responsive layout improvements */
+@media (max-width: 1050px) {
+  .main-content {
+    width: calc(100% - 255px);
+    padding: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-content {
+    width: calc(100% - 65px);
+    padding: 16px 12px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .procurement-page,
+  .inventory-page,
+  .quotation-page,
+  .production-page,
+  .decision-page {
+    padding: 15px;
+  }
+
+  .panel,
+  .stat-card {
+    padding: 15px;
+  }
+}
+
+
+/* =====================================
+   FACTORYMIND AI - BUTTON CONSISTENCY
+===================================== */
+
+.add-btn,
+.analyze-btn,
+.generate-quotation-btn,
+.production-page button,
+.decision-page button,
+.procurement-add,
+.procurement-analyze {
+  background: #b52f43;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(181, 47, 67, 0.12);
+}
+
+.add-btn:hover,
+.analyze-btn:hover,
+.generate-quotation-btn:hover,
+.production-page button:not(:disabled):hover,
+.decision-page button:not(:disabled):hover,
+.procurement-add:hover,
+.procurement-analyze:not(:disabled):hover {
+  background: #922538;
+  box-shadow: 0 5px 12px rgba(181, 47, 67, 0.2);
+}
+
+.add-btn:disabled,
+.analyze-btn:disabled,
+.generate-quotation-btn:disabled,
+.production-page button:disabled,
+.decision-page button:disabled,
+.procurement-add:disabled,
+.procurement-analyze:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* =====================================
+   FACTORYMIND AI - ANALYSIS HISTORY
+===================================== */
+
+.module-container {
+  width: 100%;
+  padding: 25px;
+  color: #1c2535;
+}
+
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.module-header h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.module-header p {
+  color: #7d8797;
+  font-size: 14px;
+  margin: 0;
+}
+
+.module-header button {
+  padding: 11px 18px;
+  background: #b52f43;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.module-header button:hover {
+  background: #922538;
+}
+
+.module-container .panel {
+  box-shadow: 0 3px 12px rgba(30, 50, 90, 0.04);
+}
+
+.module-container .panel h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.module-container table {
+  min-width: 650px;
+}
+
+.module-container details summary {
+  color: #b52f43;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.module-container details pre {
+  background: #f5f7fa;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .module-container {
+    padding: 15px;
+  }
+
+  .module-header h1 {
+    font-size: 21px;
+  }
+}
