@@ -5,6 +5,7 @@ import Quotation from "./components/Quotation";
 import Production from "./components/Production";
 import DecisionEngine from "./components/DecisionEngine";
 import DemandForecast from "./components/DemandForecast";
+import AnalysisHistory from "./components/AnalysisHistory";
 
 import { useEffect, useState } from "react";
 
@@ -115,7 +116,8 @@ useEffect(() => {
   { name: "Demand Forecasting", icon: TrendingUp },
   { name: "Cost & Quotation", icon: Calculator },
   { name: "Production", icon: Factory },
-  { name: "AI Decision Engine", icon: BrainCircuit }
+  { name: "AI Decision Engine", icon: BrainCircuit },
+  { name: "Analysis History", icon: Clock }
 ];
 
   const stats = dashboard
@@ -259,6 +261,8 @@ const liveModuleStats = [
   />
 ) : activePage === "Demand Forecasting" ? (
   <DemandForecast />
+) : activePage === "Analysis History" ? (
+  <AnalysisHistory />
 ) : (
   <>
         <header className="topbar">

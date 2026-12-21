@@ -255,10 +255,14 @@ def inventory_demand_forecast(material_name: str):
 
     result = train_demand_model(material_name)
 
-    return {
+    response = {
         "status": "success",
         "forecast": result
     }
+
+    save_analysis("demand_forecast", response)
+
+    return response
 
 
 @app.get("/api/inventory/evaluate/{material_name}")
