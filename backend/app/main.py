@@ -1,3 +1,4 @@
+import os
 from inventory import analyze_inventory
 from demand_forecasting import (
     train_demand_model,
@@ -93,16 +94,28 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+frontend_urls = os.getenv("FRONTEND_URLS", "")
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+allowed_origins.extend(
+    origin.strip()
+    for origin in frontend_urls.split(",")
+    if origin.strip()
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 @app.get("/")
