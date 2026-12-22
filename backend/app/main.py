@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from typing import List
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from database import SessionLocal
+from database import SessionLocal, create_tables
 from models import AnalysisRecord
 
 from procurement import evaluate_suppliers
@@ -93,6 +93,9 @@ app = FastAPI(
     description="Agentic AI-Powered Manufacturing Decision Intelligence Platform",
     version="1.0.0"
 )
+@app.on_event("startup")
+def startup_event():
+    create_tables()
 
 
 frontend_urls = os.getenv("FRONTEND_URLS", "")
